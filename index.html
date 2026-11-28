@@ -3,78 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>타임라인 보드 - 패들렛 스타일 기록장</title>
-    <!-- Tailwind CSS -->
+    <title>패들렛 스타일 타임라인 보드</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             overflow: hidden;
-            user-select: none;
         }
 
-        /* 커스텀 스크롤바 (타임라인 하단) */
-        .timeline-scroll::-webkit-scrollbar {
-            height: 10px;
-        }
-        .timeline-scroll::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: 999px;
-            margin: 0 24px;
-        }
-        .timeline-scroll::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 999px;
-            border: 2px solid transparent;
-            background-clip: content-box;
-        }
-        .timeline-scroll::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.55);
-            border: 2px solid transparent;
-            background-clip: content-box;
-        }
-
-        /* 테마 1: 업로드 이미지와 동일한 딥 퍼플-블루 스포트라이트 배경 */
+        /* 테마 1: 눈이 편안한 파스텔 라벤더-민트-피치 배경 */
         .theme-purple {
-            background-color: #161433;
+            background-color: #f4f1fa;
             background-image: 
-                radial-gradient(ellipse 35% 65% at 18% 25%, rgba(168, 85, 247, 0.42), transparent 70%),
-                radial-gradient(ellipse 30% 60% at 45% 20%, rgba(99, 102, 241, 0.35), transparent 70%),
-                radial-gradient(ellipse 35% 65% at 78% 25%, rgba(192, 132, 252, 0.48), transparent 70%),
-                radial-gradient(circle at 50% 85%, rgba(30, 27, 75, 0.9), #0f0d24 100%);
+                radial-gradient(ellipse 55% 60% at 15% 20%, rgba(216, 180, 254, 0.45), transparent 70%),
+                radial-gradient(ellipse 50% 55% at 52% 18%, rgba(167, 243, 208, 0.38), transparent 70%),
+                radial-gradient(ellipse 55% 60% at 85% 24%, rgba(254, 215, 170, 0.42), transparent 70%),
+                linear-gradient(180deg, #f7f5fc 0%, #eef2f7 100%);
         }
 
-        /* 테마 2: 다크 슬레이트 */
+        /* 테마 2: 파스텔 블루-민트 */
         .theme-slate {
-            background-color: #0f172a;
+            background-color: #eef6fb;
             background-image: 
-                radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 50%),
-                radial-gradient(circle at 80% 30%, rgba(52, 211, 153, 0.15), transparent 50%),
-                linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+                radial-gradient(circle at 20% 20%, rgba(186, 230, 253, 0.55), transparent 55%),
+                radial-gradient(circle at 80% 30%, rgba(167, 243, 208, 0.45), transparent 55%),
+                linear-gradient(180deg, #f3f9fd 0%, #e7f1f8 100%);
         }
 
-        /* 테마 3: 웜 선셋 */
+        /* 테마 3: 파스텔 피치-로즈 */
         .theme-sunset {
-            background-color: #2c162b;
+            background-color: #fdf2f4;
             background-image: 
-                radial-gradient(ellipse 50% 60% at 25% 20%, rgba(251, 113, 133, 0.38), transparent 70%),
-                radial-gradient(ellipse 50% 60% at 75% 25%, rgba(251, 191, 36, 0.28), transparent 70%),
-                linear-gradient(180deg, #2b142c 0%, #1a1025 100%);
+                radial-gradient(ellipse 50% 60% at 25% 20%, rgba(254, 205, 211, 0.55), transparent 70%),
+                radial-gradient(ellipse 50% 60% at 75% 25%, rgba(254, 215, 170, 0.45), transparent 70%),
+                linear-gradient(180deg, #fff6f7 0%, #f9ecee 100%);
         }
 
-        /* 테마 4: 라이트 클린 */
+        /* 테마 4: 파스텔 세이지-크림 */
         .theme-light {
-            background-color: #eef2f6;
+            background-color: #f3f7f4;
             background-image: 
-                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12), transparent 50%),
-                radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.1), transparent 50%),
-                linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+                radial-gradient(circle at 15% 15%, rgba(187, 247, 208, 0.45), transparent 50%),
+                radial-gradient(circle at 85% 20%, rgba(254, 240, 138, 0.35), transparent 50%),
+                linear-gradient(180deg, #f8fbf9 0%, #e9f0ec 100%);
         }
 
         /* 말풍선 하단 삼각형 포인터 */
@@ -96,11 +71,33 @@
             clip-path: polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%);
         }
 
-        /* 점선 라인 */
+        /* 점선 라인 (단일 트랙 정렬) */
         .dashed-track {
-            background-image: linear-gradient(to right, var(--track-color, rgba(255, 255, 255, 0.75)) 55%, transparent 45%);
+            background-image: linear-gradient(to right, var(--track-color, rgba(100, 116, 139, 0.55)) 55%, transparent 45%);
             background-size: 14px 2px;
             background-repeat: repeat-x;
+            background-position: center;
+        }
+
+        /* 커스텀 스크롤바 (타임라인 하단) */
+        .timeline-scroll::-webkit-scrollbar {
+            height: 10px;
+        }
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 999px;
+            margin: 0 24px;
+        }
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.38);
+            border-radius: 999px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        .timeline-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.6);
+            border: 2px solid transparent;
+            background-clip: content-box;
         }
 
         /* 카드 호버 애니메이션 */
@@ -109,7 +106,7 @@
         }
         .post-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.18);
         }
 
         /* 모달 페이드인 */
@@ -124,68 +121,23 @@
 </head>
 <body id="appBody" class="theme-purple h-screen w-screen flex flex-col justify-between relative text-slate-800 transition-colors duration-500">
 
-    <!-- 배경 장식 워터마크 SVG (업로드된 이미지의 원형 테크/아이콘 패턴 재현) -->
-    <div id="bgWatermarks" class="pointer-events-none fixed inset-0 overflow-hidden opacity-20 z-0">
-        <!-- 좌상단 서버/데이터 원형 아이콘 -->
-        <svg class="absolute top-[18%] left-[3%] w-24 h-24 text-white" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="50" cy="50" r="44" stroke-opacity="0.6"/>
-            <circle cx="50" cy="50" r="38" stroke-dasharray="4 3" stroke-opacity="0.4"/>
-            <rect x="32" y="28" width="36" height="11" rx="2"/>
-            <rect x="32" y="44" width="36" height="11" rx="2"/>
-            <rect x="32" y="60" width="36" height="11" rx="2"/>
-            <circle cx="38" cy="33.5" r="1.5" fill="currentColor"/>
-            <circle cx="38" cy="49.5" r="1.5" fill="currentColor"/>
-            <circle cx="38" cy="65.5" r="1.5" fill="currentColor"/>
-        </svg>
-        <!-- 좌하단 네트워크 원형 아이콘 -->
-        <svg class="absolute top-[52%] left-[2%] w-28 h-28 text-pink-200" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="50" cy="50" r="44" stroke-opacity="0.5"/>
-            <circle cx="50" cy="50" r="10"/>
-            <circle cx="28" cy="35" r="5"/><circle cx="72" cy="35" r="5"/>
-            <circle cx="28" cy="65" r="5"/><circle cx="72" cy="65" r="5"/>
-            <line x1="41" y1="44" x2="32" y2="38"/><line x1="59" y1="44" x2="68" y2="38"/>
-            <line x1="41" y1="56" x2="32" y2="62"/><line x1="59" y1="56" x2="68" y2="62"/>
-        </svg>
-        <!-- 우상단 AI 브레인/회로 원형 아이콘 -->
-        <svg class="absolute top-[14%] right-[2%] w-28 h-28 text-purple-200" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="50" cy="50" r="44" stroke-opacity="0.6"/>
-            <circle cx="50" cy="50" r="37" stroke-opacity="0.35"/>
-            <path d="M50 26 C38 26, 30 35, 30 48 C30 62, 38 72, 50 72 Z" />
-            <path d="M50 26 C62 26, 70 35, 70 48 C70 62, 62 72, 50 72" stroke-dasharray="3 3"/>
-            <circle cx="62" cy="38" r="3" fill="currentColor"/><circle cx="66" cy="50" r="3" fill="currentColor"/><circle cx="60" cy="62" r="3" fill="currentColor"/>
-            <line x1="50" y1="38" x2="59" y2="38"/><line x1="50" y1="50" x2="63" y2="50"/><line x1="50" y1="62" x2="57" y2="62"/>
-        </svg>
-        <!-- 우중단 노드 원형 아이콘 -->
-        <svg class="absolute top-[52%] right-[3%] w-24 h-24 text-pink-200" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="50" cy="50" r="44" stroke-opacity="0.5"/>
-            <circle cx="42" cy="50" r="8"/><circle cx="66" cy="34" r="6"/><circle cx="68" cy="54" r="6"/><circle cx="58" cy="70" r="6"/>
-            <line x1="49" y1="45" x2="61" y2="37"/><line x1="50" y1="51" x2="62" y2="53"/><line x1="47" y1="57" x2="54" y2="65"/>
-        </svg>
-        <!-- 하단 트로피 원형 아이콘 -->
-        <svg class="absolute bottom-[6%] right-[8%] w-24 h-24 text-purple-200" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="50" cy="50" r="44" stroke-opacity="0.45"/>
-            <path d="M36 32 H64 V46 C64 55, 57 60, 50 60 C43 60, 36 55, 36 46 Z"/>
-            <line x1="50" y1="60" x2="50" y2="70"/><line x1="39" y1="70" x2="61" y2="70"/>
-        </svg>
-    </div>
-
     <!-- 상단 헤더 바 -->
-    <header id="topHeader" class="relative z-20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 bg-black/25 backdrop-blur-md border-b border-white/10 text-white">
+    <header id="topHeader" class="relative z-20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 bg-white/75 backdrop-blur-md border-b border-slate-200/80 text-slate-800">
         <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-md shrink-0">
                 <i data-lucide="gallery-horizontal-end" class="w-5 h-5 text-white"></i>
             </div>
             <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                    <h1 id="boardTitle" onclick="openBoardEditModal()" title="클릭하여 보드 제목 수정" class="text-base sm:text-lg font-bold truncate cursor-pointer hover:underline decoration-white/50">
-                        응원 도구의 변천사 타임라인
+                    <h1 id="boardTitle" onclick="openBoardEditModal()" title="클릭하여 보드 제목 수정" class="text-base sm:text-lg font-bold truncate cursor-pointer hover:underline decoration-slate-400">
+                        나의 타임라인 보드
                     </h1>
-                    <button onclick="openBoardEditModal()" class="p-1 rounded-lg hover:bg-white/15 transition text-white/70 hover:text-white" title="보드 정보 수정">
+                    <button type="button" onclick="openBoardEditModal()" class="p-1 rounded-lg hover:bg-slate-200/70 transition text-slate-500 hover:text-slate-800" title="보드 정보 수정">
                         <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
-                <p id="boardDesc" class="text-xs text-white/75 truncate">
-                    타임라인에 사진과 내용을 자유롭게 기록해 보세요 · 좌우로 드래그하거나 휠로 이동할 수 있습니다
+                <p id="boardDesc" class="text-xs text-slate-500 truncate">
+                    나의 타임라인 보드에 대한 설명
                 </p>
             </div>
         </div>
@@ -193,46 +145,46 @@
         <!-- 우측 도구 모음 -->
         <div class="flex items-center gap-2 flex-wrap">
             <!-- 작성자 닉네임 설정 -->
-            <button onclick="openAuthorModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition" title="내 프로필 닉네임 변경">
-                <span id="headerAuthorAvatar" class="w-4 h-4 rounded-full bg-emerald-400 text-slate-900 font-bold text-[10px] flex items-center justify-center">나</span>
+            <button type="button" onclick="openAuthorModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200 text-xs font-medium text-slate-700 transition shadow-2xs" title="내 프로필 닉네임 변경">
+                <span id="headerAuthorAvatar" class="w-4 h-4 rounded-full bg-emerald-400 text-slate-900 font-bold text-[10px] flex items-center justify-center">작</span>
                 <span id="headerAuthorName">작성자</span>
             </button>
 
             <!-- 배경 테마 선택 -->
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15" title="배경 테마 변경">
-                <i data-lucide="palette" class="w-3.5 h-3.5 text-white/80 mr-0.5"></i>
-                <button onclick="setTheme('purple')" class="w-4 h-4 rounded-full bg-gradient-to-tr from-indigo-900 to-purple-500 ring-2 ring-white/70 hover:scale-110 transition" title="퍼플 스포트라이트"></button>
-                <button onclick="setTheme('slate')" class="w-4 h-4 rounded-full bg-gradient-to-tr from-slate-900 to-cyan-600 ring-1 ring-white/40 hover:scale-110 transition" title="다크 슬레이트"></button>
-                <button onclick="setTheme('sunset')" class="w-4 h-4 rounded-full bg-gradient-to-tr from-rose-900 to-amber-500 ring-1 ring-white/40 hover:scale-110 transition" title="웜 선셋"></button>
-                <button onclick="setTheme('light')" class="w-4 h-4 rounded-full bg-slate-100 ring-1 ring-white/40 hover:scale-110 transition" title="라이트 클린"></button>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/80 border border-slate-200 shadow-2xs" title="파스텔 배경 테마 변경">
+                <i data-lucide="palette" class="w-3.5 h-3.5 text-slate-600 mr-0.5"></i>
+                <button type="button" onclick="setTheme('purple')" class="w-4 h-4 rounded-full bg-gradient-to-tr from-purple-200 via-emerald-100 to-amber-100 ring-2 ring-indigo-400 hover:scale-110 transition" title="파스텔 라벤더-민트"></button>
+                <button type="button" onclick="setTheme('slate')" class="w-4 h-4 rounded-full bg-gradient-to-tr from-sky-200 to-emerald-100 ring-1 ring-slate-300 hover:scale-110 transition" title="파스텔 블루-민트"></button>
+                <button type="button" onclick="setTheme('sunset')" class="w-4 h-4 rounded-full bg-gradient-to-tr from-rose-200 to-amber-100 ring-1 ring-slate-300 hover:scale-110 transition" title="파스텔 피치-로즈"></button>
+                <button type="button" onclick="setTheme('light')" class="w-4 h-4 rounded-full bg-gradient-to-tr from-emerald-100 to-yellow-100 ring-1 ring-slate-300 hover:scale-110 transition" title="파스텔 세이지-크림"></button>
             </div>
 
             <!-- 내보내기 / 가져오기 / 초기화 -->
             <div class="relative">
-                <button onclick="toggleHeaderMenu(event)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium transition">
+                <button type="button" onclick="toggleHeaderMenu(event)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200 text-xs font-medium text-slate-700 transition shadow-2xs">
                     <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline">관리/공유</span>
                 </button>
                 <div id="headerDropdown" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white text-slate-800 shadow-2xl border border-slate-100 py-1.5 z-50 text-xs font-medium">
-                    <button onclick="exportBoardJSON()" class="w-full px-4 py-2.5 text-left hover:bg-slate-100 flex items-center gap-2">
+                    <button type="button" onclick="exportBoardJSON()" class="w-full px-4 py-2.5 text-left hover:bg-slate-100 flex items-center gap-2">
                         <i data-lucide="download" class="w-4 h-4 text-indigo-600"></i> JSON 파일로 저장
                     </button>
                     <label class="w-full px-4 py-2.5 text-left hover:bg-slate-100 flex items-center gap-2 cursor-pointer">
                         <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i> JSON 파일 불러오기
                         <input type="file" accept=".json" onchange="importBoardJSON(event)" class="hidden">
                     </label>
-                    <button onclick="openLoadSampleConfirm()" class="w-full px-4 py-2.5 text-left hover:bg-slate-100 flex items-center gap-2">
+                    <button type="button" onclick="openLoadSampleConfirm()" class="w-full px-4 py-2.5 text-left hover:bg-slate-100 flex items-center gap-2">
                         <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> 샘플 불러오기
                     </button>
                     <div class="my-1 border-t border-slate-100"></div>
-                    <button onclick="openResetConfirm()" class="w-full px-4 py-2.5 text-left hover:bg-rose-50 text-rose-600 flex items-center gap-2">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i> 전체 초기화
+                    <button type="button" onclick="openResetConfirm()" class="w-full px-4 py-2.5 text-left hover:bg-rose-50 text-rose-600 flex items-center gap-2">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i> 기본 구간으로 초기화
                     </button>
                 </div>
             </div>
 
             <!-- 빠른 게시물 추가 버튼 -->
-            <button onclick="openAddChoiceModal(timelineItems.length)" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold shadow-lg shadow-indigo-950/40 transition active:scale-95">
+            <button type="button" onclick="openAddChoiceModal(timelineItems.length)" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold shadow-md transition active:scale-95">
                 <i data-lucide="plus" class="w-4 h-4"></i>
                 <span>기록 추가</span>
             </button>
@@ -248,27 +200,27 @@
     </main>
 
     <!-- 하단 안내 툴팁 바 -->
-    <div id="bottomHint" class="relative z-20 px-4 py-2 flex items-center justify-between text-[11px] text-white/65 bg-black/20 backdrop-blur-sm border-t border-white/5">
+    <div id="bottomHint" class="relative z-20 px-4 py-2 flex items-center justify-between text-[11px] text-slate-600 bg-white/60 backdrop-blur-sm border-t border-slate-200/70">
         <div class="flex items-center gap-4">
-            <span class="flex items-center gap-1"><i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> 타임라인의 <b>+</b> 버튼을 눌러 원하는 위치에 카드나 구간을 추가하세요.</span>
+            <span class="flex items-center gap-1"><i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> 타임라인의 <b>+</b> 버튼을 눌러 카드나 새 구간을 추가하세요.</span>
             <span class="hidden md:flex items-center gap-1"><i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i> 카드를 드래그하여 순서를 바꿀 수 있습니다.</span>
         </div>
-        <div id="itemCounter" class="font-medium">총 0개의 기록 · 0개의 구간</div>
+        <div id="itemCounter" class="font-medium">총 0개의 기록 · 4개의 구간</div>
     </div>
 
     <!-- ==================== 모달 영역 ==================== -->
 
     <!-- 1. '+' 클릭 시 추가 유형 선택 모달 -->
-    <div id="addChoiceModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'addChoiceModal')">
+    <div id="addChoiceModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'addChoiceModal')">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl modal-animate">
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-slate-800">타임라인에 무엇을 추가할까요?</h3>
-                <button onclick="closeModal('addChoiceModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+                <button type="button" onclick="closeModal('addChoiceModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="grid grid-cols-1 gap-3">
-                <button onclick="openPostEditorModal(null, pendingInsertIndex)" class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-100 hover:border-indigo-500 hover:bg-indigo-50/50 transition text-left">
+                <button type="button" onclick="openPostEditorModal(null, pendingInsertIndex)" class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-100 hover:border-indigo-500 hover:bg-indigo-50/50 transition text-left">
                     <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition shrink-0">
                         <i data-lucide="image-plus" class="w-6 h-6"></i>
                     </div>
@@ -277,13 +229,13 @@
                         <div class="text-xs text-slate-500 mt-0.5">사진, 제목, 설명이 담긴 타임라인 카드를 생성합니다.</div>
                     </div>
                 </button>
-                <button onclick="openSectionEditorModal(null, pendingInsertIndex)" class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-100 hover:border-slate-600 hover:bg-slate-50 transition text-left">
+                <button type="button" onclick="openSectionEditorModal(null, pendingInsertIndex)" class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-100 hover:border-slate-600 hover:bg-slate-50 transition text-left">
                     <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-700 group-hover:bg-slate-700 group-hover:text-white flex items-center justify-center transition shrink-0">
                         <i data-lucide="bookmark" class="w-6 h-6"></i>
                     </div>
                     <div>
                         <div class="font-bold text-slate-800 text-sm">구간(연대) 라벨 추가</div>
-                        <div class="text-xs text-slate-500 mt-0.5">예: '1980~1990', '2000년대' 같은 시대 구분표를 넣습니다.</div>
+                        <div class="text-xs text-slate-500 mt-0.5">원하는 시대나 주제의 구분 라벨을 추가합니다.</div>
                     </div>
                 </button>
             </div>
@@ -291,23 +243,21 @@
     </div>
 
     <!-- 2. 게시물 카드 작성 / 수정 모달 -->
-    <div id="postEditorModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'postEditorModal')">
+    <div id="postEditorModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'postEditorModal')">
         <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl modal-animate">
             <div class="flex items-center justify-between mb-4">
                 <h3 id="postModalTitle" class="text-lg font-bold text-slate-800">새 타임라인 카드 작성</h3>
-                <button onclick="closeModal('postEditorModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+                <button type="button" onclick="closeModal('postEditorModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <form id="postForm" onsubmit="savePostCard(event)" class="space-y-4">
-                <!-- 제목 -->
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">제목 (연도 또는 사건명) *</label>
                     <input id="postTitleInput" type="text" required placeholder="예: 2020년대, 첫 해외여행, 프로젝트 출시" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-medium">
                 </div>
 
-                <!-- 이미지 업로드 / URL 선택 -->
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="text-xs font-bold text-slate-600">이미지 첨부</label>
@@ -317,7 +267,6 @@
                         </div>
                     </div>
 
-                    <!-- 파일 업로드 박스 -->
                     <div id="imgUploadBox" class="relative border-2 border-dashed border-slate-200 hover:border-indigo-400 rounded-2xl p-4 text-center transition cursor-pointer bg-slate-50/70" onclick="document.getElementById('postFileInput').click()">
                         <input id="postFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)">
                         <div id="imgDropPrompt" class="py-3">
@@ -327,14 +276,10 @@
                         </div>
                     </div>
 
-                    <!-- URL 입력 박스 -->
                     <div id="imgUrlBox" class="hidden">
-                        <div class="flex gap-2">
-                            <input id="postImgUrlInput" type="url" placeholder="https://example.com/image.jpg" oninput="previewImageUrl(this.value)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-xs">
-                        </div>
+                        <input id="postImgUrlInput" type="url" placeholder="https://example.com/image.jpg" oninput="previewImageUrl(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-xs">
                     </div>
 
-                    <!-- 이미지 미리보기 -->
                     <div id="postImgPreviewWrap" class="hidden mt-2.5 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
                         <img id="postImgPreview" src="" alt="미리보기" class="w-full max-h-48 object-contain mx-auto">
                         <button type="button" onclick="clearSelectedImage()" class="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 text-white hover:bg-black transition" title="이미지 제거">
@@ -343,13 +288,11 @@
                     </div>
                 </div>
 
-                <!-- 내용 설명 -->
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">내용 기록</label>
                     <textarea id="postDescInput" rows="3" placeholder="이 시기에 있었던 일이나 특징을 자유롭게 적어주세요..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm resize-none"></textarea>
                 </div>
 
-                <!-- 작성자 & 카드 색상 -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">작성자 이름</label>
@@ -376,18 +319,18 @@
     </div>
 
     <!-- 3. 구간(연대) 라벨 작성 / 수정 모달 -->
-    <div id="sectionEditorModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sectionEditorModal')">
+    <div id="sectionEditorModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sectionEditorModal')">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl modal-animate">
             <div class="flex items-center justify-between mb-4">
                 <h3 id="sectionModalTitle" class="text-lg font-bold text-slate-800">구간 라벨 설정</h3>
-                <button onclick="closeModal('sectionEditorModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+                <button type="button" onclick="closeModal('sectionEditorModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <form onsubmit="saveSectionMarker(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1.5">구간 이름 *</label>
-                    <input id="sectionLabelInput" type="text" required placeholder="예: 1980~1990, 2000년대, 1단계" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold">
+                    <input id="sectionLabelInput" type="text" required placeholder="예: 1980~1990년대, 2000년대, 2030년대" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold">
                 </div>
                 <div class="flex justify-end gap-2">
                     <button type="button" onclick="closeModal('sectionEditorModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">취소</button>
@@ -397,22 +340,20 @@
         </div>
     </div>
 
-    <!-- 4. 댓글 드로어 / 모달 -->
-    <div id="commentModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'commentModal')">
+    <!-- 4. 댓글 모달 -->
+    <div id="commentModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'commentModal')">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl modal-animate flex flex-col max-h-[82vh]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div>
                     <span class="text-[11px] font-bold text-indigo-600">카드 댓글</span>
-                    <h3 id="commentCardTitle" class="text-base font-bold text-slate-800 truncate">1980년대</h3>
+                    <h3 id="commentCardTitle" class="text-base font-bold text-slate-800 truncate">제목</h3>
                 </div>
-                <button onclick="closeModal('commentModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
+                <button type="button" onclick="closeModal('commentModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <div id="commentList" class="flex-1 overflow-y-auto py-4 space-y-3 min-h-[140px]">
-                <!-- 댓글 목록 렌더링 -->
-            </div>
+            <div id="commentList" class="flex-1 overflow-y-auto py-4 space-y-3 min-h-[140px]"></div>
 
             <form onsubmit="submitComment(event)" class="pt-3 border-t border-slate-100 flex gap-2">
                 <input id="commentInput" type="text" required placeholder="댓글을 입력하세요..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-xs">
@@ -423,7 +364,7 @@
 
     <!-- 5. 이미지 전체화면 라이트박스 모달 -->
     <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-4" onclick="closeModal('lightboxModal')">
-        <button onclick="closeModal('lightboxModal')" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition">
+        <button type="button" onclick="closeModal('lightboxModal')" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition">
             <i data-lucide="x" class="w-6 h-6"></i>
         </button>
         <img id="lightboxImg" src="" alt="확대 이미지" class="max-w-[92vw] max-h-[78vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()">
@@ -433,8 +374,8 @@
         </div>
     </div>
 
-    <!-- 6. 보드 제목/설명 수정 & 닉네임 & 초기화 확인 모달들 -->
-    <div id="boardEditModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'boardEditModal')">
+    <!-- 6. 보드 제목/설명 수정 & 닉네임 모달 -->
+    <div id="boardEditModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'boardEditModal')">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl modal-animate">
             <h3 class="text-lg font-bold text-slate-800 mb-4">타임라인 보드 설정</h3>
             <form onsubmit="saveBoardInfo(event)" class="space-y-4">
@@ -454,7 +395,7 @@
         </div>
     </div>
 
-    <div id="authorModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'authorModal')">
+    <div id="authorModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'authorModal')">
         <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl modal-animate">
             <h3 class="text-base font-bold text-slate-800 mb-3">내 작성자 닉네임 변경</h3>
             <form onsubmit="saveAuthorName(event)" class="space-y-4">
@@ -464,20 +405,6 @@
                     <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">변경</button>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'confirmModal')">
-        <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl modal-animate text-center">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
-                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-            </div>
-            <h3 id="confirmTitle" class="text-base font-bold text-slate-800">정말 삭제할까요?</h3>
-            <p id="confirmMessage" class="text-xs text-slate-500 mt-1 mb-5">삭제된 항목은 되돌릴 수 없습니다.</p>
-            <div class="flex gap-2 justify-center">
-                <button onclick="closeModal('confirmModal')" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">취소</button>
-                <button id="confirmActionBtn" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white">확인</button>
-            </div>
         </div>
     </div>
 
@@ -507,7 +434,7 @@
            ===================================================================== */
         const DEFAULT_DATA = {
             title: '나의 타임라인 보드',
-            description: '저장 DB 없이 웹에서 바로 작성·수정·삭제할 수 있는 타임라인입니다.',
+            description: '나의 타임라인 보드에 대한 설명',
             theme: 'purple',
             currentUser: '작성자',
             items: [
@@ -524,11 +451,7 @@
             theme: 'purple',
             currentUser: '건담 최고',
             items: [
-                {
-                    id: 'sec-1',
-                    type: 'section',
-                    label: '1980~1990년대'
-                },
+                { id: 'sec-1', type: 'section', label: '1980~1990년대' },
                 {
                     id: 'card-1',
                     type: 'card',
@@ -541,9 +464,7 @@
                     cardColor: '#ffffff',
                     likes: 3,
                     liked: false,
-                    comments: [
-                        { author: '음악팬', text: '응원단장님 손수건 흔드는 모습이 생생하네요!', time: '2개월 전' }
-                    ]
+                    comments: [{ author: '음악팬', text: '응원단장님 손수건 흔드는 모습이 생생하네요!', time: '2개월 전' }]
                 },
                 {
                     id: 'card-2',
@@ -559,11 +480,7 @@
                     liked: true,
                     comments: []
                 },
-                {
-                    id: 'sec-2',
-                    type: 'section',
-                    label: '2000년대'
-                },
+                { id: 'sec-2', type: 'section', label: '2000년대' },
                 {
                     id: 'card-3',
                     type: 'card',
@@ -578,11 +495,7 @@
                     liked: false,
                     comments: []
                 },
-                {
-                    id: 'sec-3',
-                    type: 'section',
-                    label: '2010년대'
-                },
+                { id: 'sec-3', type: 'section', label: '2010년대' },
                 {
                     id: 'card-4',
                     type: 'card',
@@ -597,11 +510,7 @@
                     liked: false,
                     comments: []
                 },
-                {
-                    id: 'sec-4',
-                    type: 'section',
-                    label: '2020년대'
-                },
+                { id: 'sec-4', type: 'section', label: '2020년대' },
                 {
                     id: 'card-5',
                     type: 'card',
@@ -622,7 +531,6 @@
         let boardState = JSON.parse(JSON.stringify(DEFAULT_DATA));
         let timelineItems = boardState.items;
 
-        // 모달 편집용 임시 상태 변수
         let pendingInsertIndex = 0;
         let editingItemId = null;
         let selectedImageBase64 = '';
@@ -630,13 +538,12 @@
         let activeCommentCardId = null;
         let draggedItemIndex = null;
 
-        // DB/로컬스토리지 없이 현재 웹 메모리에서만 즉시 상태를 갱신합니다.
         function saveState() {
             boardState.items = timelineItems;
         }
 
         /* =====================================================================
-           3. 타임라인 렌더링 (카드, 구간 라벨, 점선 트랙 및 '+' 추가 버튼)
+           3. 타임라인 렌더링
            ===================================================================== */
         function renderBoard() {
             document.getElementById('boardTitle').textContent = boardState.title || '나의 타임라인 보드';
@@ -654,56 +561,67 @@
             let cardCount = 0;
             let sectionCount = 0;
 
-            // 맨 앞 트랙 + '+' 버튼
-            track.appendChild(createTrackConnector(0, true));
+            // 맨 앞 트랙 (게시물 카드 앞에는 '+' 버튼을 두지 않음)
+            track.appendChild(createTrackConnector(0, true, false));
 
             timelineItems.forEach((item, index) => {
+                const nextItem = timelineItems[index + 1];
                 if (item.type === 'section') {
                     sectionCount++;
                     track.appendChild(createSectionElement(item, index));
+                    const showPlusAfter = !(nextItem && nextItem.type === 'card');
+                    track.appendChild(createTrackConnector(index + 1, false, showPlusAfter));
                 } else {
                     cardCount++;
                     track.appendChild(createCardElement(item, index));
+                    // 작성한 게시물 카드 다음에는 '+' 버튼을 하나만 배치
+                    track.appendChild(createTrackConnector(index + 1, false, true));
                 }
-                // 각 아이템 뒤 트랙 + '+' 버튼
-                track.appendChild(createTrackConnector(index + 1, false));
             });
 
             // 끝부분 연장 점선 트랙
             const endLine = document.createElement('div');
-            endLine.className = 'w-28 sm:w-44 h-[2px] dashed-track shrink-0';
+            endLine.className = 'w-20 sm:w-28 h-10 flex items-center shrink-0';
+            endLine.innerHTML = '<div class="w-full h-[2px] dashed-track"></div>';
             track.appendChild(endLine);
 
             document.getElementById('itemCounter').textContent = `총 ${cardCount}개의 기록 · ${sectionCount}개의 구간`;
             lucide.createIcons();
         }
 
-        // 점선 트랙 + 원형 '+' 추가 버튼 생성
-        function createTrackConnector(insertIndex, isStart) {
+        function createTrackConnector(insertIndex, isStart, showPlus = true) {
             const wrapper = document.createElement('div');
             wrapper.className = 'relative flex items-center shrink-0 h-10 ' + (isStart ? 'w-16 sm:w-20' : 'w-24 sm:w-32');
 
-            // 가로 점선
-            const line = document.createElement('div');
-            line.className = 'w-full h-[2px] dashed-track';
-            wrapper.appendChild(line);
+            if (showPlus) {
+                const leftLine = document.createElement('div');
+                leftLine.className = 'flex-1 h-[2px] dashed-track';
 
-            // 가운데 '+' 버튼
-            const plusBtn = document.createElement('button');
-            plusBtn.type = 'button';
-            plusBtn.title = '여기에 게시물 또는 구간 추가';
-            plusBtn.onclick = (e) => {
-                e.stopPropagation();
-                openAddChoiceModal(insertIndex);
-            };
-            plusBtn.className = 'absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/20 hover:bg-indigo-500 text-white border border-white/60 hover:border-white flex items-center justify-center shadow-md transition transform hover:scale-125 z-10 cursor-pointer';
-            plusBtn.innerHTML = '<i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>';
+                const plusBtn = document.createElement('button');
+                plusBtn.type = 'button';
+                plusBtn.title = '여기에 게시물 또는 구간 추가';
+                plusBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    openAddChoiceModal(insertIndex);
+                };
+                plusBtn.className = 'mx-1 w-6 h-6 rounded-full bg-white/85 hover:bg-indigo-500 text-slate-700 hover:text-white border border-slate-300/80 hover:border-indigo-500 flex items-center justify-center shadow-xs transition transform hover:scale-110 z-10 cursor-pointer shrink-0';
+                plusBtn.innerHTML = '<i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>';
 
-            wrapper.appendChild(plusBtn);
+                const rightLine = document.createElement('div');
+                rightLine.className = 'flex-1 h-[2px] dashed-track';
+
+                wrapper.appendChild(leftLine);
+                wrapper.appendChild(plusBtn);
+                wrapper.appendChild(rightLine);
+            } else {
+                const line = document.createElement('div');
+                line.className = 'w-full h-[2px] dashed-track';
+                wrapper.appendChild(line);
+            }
+
             return wrapper;
         }
 
-        // 구간(연대) 라벨 엘리먼트 생성 (업로드 이미지 하단의 회색 사다리꼴 배지 스타일)
         function createSectionElement(item, index) {
             const container = document.createElement('div');
             container.className = 'relative flex items-center shrink-0 h-10 group';
@@ -712,7 +630,7 @@
             bindDragEvents(container, index);
 
             const pill = document.createElement('div');
-            pill.className = 'section-pill relative flex items-center gap-1.5 px-4 py-1.5 bg-slate-500/80 hover:bg-slate-500 text-white text-xs font-bold tracking-tight shadow-md backdrop-blur-xs select-none';
+            pill.className = 'section-pill relative flex items-center gap-1.5 px-4 py-1.5 bg-slate-500/80 hover:bg-slate-600 text-white text-xs font-bold tracking-tight shadow-md backdrop-blur-xs select-none';
 
             const labelSpan = document.createElement('span');
             labelSpan.textContent = item.label;
@@ -735,7 +653,7 @@
                 <button type="button" onclick="openSectionEditorModal('${item.id}', ${index})" class="w-full px-3 py-1.5 text-left hover:bg-slate-100 flex items-center gap-1.5">
                     <i data-lucide="pencil" class="w-3.5 h-3.5 text-indigo-600"></i> 구간 수정
                 </button>
-                <button type="button" onclick="confirmDeleteItem('${item.id}')" class="w-full px-3 py-1.5 text-left hover:bg-rose-50 text-rose-600 flex items-center gap-1.5">
+                <button type="button" onclick="deleteItemNow('${item.id}')" class="w-full px-3 py-1.5 text-left hover:bg-rose-50 text-rose-600 flex items-center gap-1.5">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 구간 삭제
                 </button>
             `;
@@ -748,7 +666,6 @@
             return container;
         }
 
-        // 게시물 카드 엘리먼트 생성 (말풍선 포인터 + 하단 트랙 원형 노드 'o' 연결)
         function createCardElement(item, index) {
             const wrapper = document.createElement('div');
             wrapper.className = 'relative flex flex-col items-center shrink-0';
@@ -758,16 +675,14 @@
 
             const cardBg = item.cardColor || '#ffffff';
             const card = document.createElement('article');
-            card.className = 'post-card relative w-60 sm:w-64 rounded-2xl shadow-2xl border border-black/10 p-3.5 flex flex-col gap-2.5';
+            card.className = 'post-card relative w-60 sm:w-64 rounded-2xl shadow-xl border border-slate-200/80 p-3.5 flex flex-col gap-2.5';
             card.style.backgroundColor = cardBg;
             card.style.setProperty('--card-bg', cardBg);
 
-            // 말풍선 하단 꼬리
             const pointer = document.createElement('div');
             pointer.className = 'card-pointer';
             card.appendChild(pointer);
 
-            // 1) 카드 헤더: 아바타 + 작성자/시간 + 더보기 메뉴
             const header = document.createElement('div');
             header.className = 'flex items-center justify-between gap-2';
 
@@ -844,13 +759,11 @@
             header.appendChild(menuWrap);
             card.appendChild(header);
 
-            // 2) 카드 제목
             const titleEl = document.createElement('h3');
             titleEl.className = 'text-sm font-extrabold text-slate-900 leading-snug';
             titleEl.textContent = item.title || '제목 없음';
             card.appendChild(titleEl);
 
-            // 3) 카드 이미지 (클릭 시 라이트박스 확대)
             if (item.image) {
                 const imgBox = document.createElement('div');
                 imgBox.className = 'relative rounded-xl overflow-hidden bg-slate-100 border border-black/5 group/img cursor-pointer';
@@ -862,7 +775,7 @@
                 img.className = 'w-full h-36 object-cover transition duration-300 group-hover/img:scale-105';
                 img.onerror = function () {
                     this.onerror = null;
-                    this.src = 'https://placehold.co/320x200/1e293b/e2e8f0?text=Image+Load+Error';
+                    this.src = 'https://placehold.co/320x200/e2e8f0/475569?text=Image+Load+Error';
                 };
 
                 const zoomBadge = document.createElement('div');
@@ -874,7 +787,6 @@
                 card.appendChild(imgBox);
             }
 
-            // 4) 카드 본문 설명
             if (item.description) {
                 const descEl = document.createElement('p');
                 descEl.className = 'text-xs text-slate-700 leading-relaxed whitespace-pre-line break-words';
@@ -882,7 +794,6 @@
                 card.appendChild(descEl);
             }
 
-            // 5) 카드 하단 액션 (좋아요 + 댓글 수)
             const footer = document.createElement('div');
             footer.className = 'pt-2 mt-auto border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500';
 
@@ -913,12 +824,11 @@
 
             wrapper.appendChild(card);
 
-            // 수직 연결선 + 하단 트랙의 원형 노드('o')
             const connector = document.createElement('div');
             connector.className = 'flex flex-col items-center';
             connector.innerHTML = `
-                <div class="w-[2px] h-5 bg-white/75"></div>
-                <div class="w-3.5 h-3.5 rounded-full border-2 border-white bg-[#1e1b4b] shadow-sm"></div>
+                <div class="w-[2px] h-5 bg-slate-400/70"></div>
+                <div class="w-3.5 h-3.5 rounded-full border-2 border-indigo-500 bg-white shadow-xs"></div>
             `;
             wrapper.appendChild(connector);
 
@@ -936,12 +846,8 @@
             showToast(`'${label}' 항목이 삭제되었습니다.`);
         }
 
-        function confirmDeleteItem(id) {
-            deleteItemNow(id);
-        }
-
         /* =====================================================================
-           6. 이미지 업로드 & 리사이즈 처리 (인메모리 최적화)
+           4. 드래그 앤 드롭 & 가로 스크롤 제어
            ===================================================================== */
         function bindDragEvents(el, index) {
             el.addEventListener('dragstart', (e) => {
@@ -988,7 +894,6 @@
             });
         }
 
-        // 타임라인 배경 드래그로 좌우 스크롤 이동
         const viewport = document.getElementById('timelineViewport');
         let isPanning = false;
         let panStartX = 0;
@@ -1013,7 +918,6 @@
             viewport.scrollLeft = panScrollLeft - walk;
         });
 
-        // 세로 마우스 휠로 가로 스크롤 이동
         viewport.addEventListener('wheel', (e) => {
             if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
                 viewport.scrollLeft += e.deltaY;
@@ -1174,26 +1078,8 @@
             closeModal('sectionEditorModal');
         }
 
-        function confirmDeleteItem(id) {
-            closeAllDropdowns();
-            const item = timelineItems.find(i => i.id === id);
-            if (!item) return;
-
-            document.getElementById('confirmTitle').textContent = item.type === 'section' ? '구간 라벨을 삭제할까요?' : '이 카드를 삭제할까요?';
-            document.getElementById('confirmMessage').textContent = `'${item.type === 'section' ? item.label : item.title}' 항목이 타임라인에서 제거됩니다.`;
-            document.getElementById('confirmActionBtn').onclick = () => {
-                timelineItems = timelineItems.filter(i => i.id !== id);
-                boardState.items = timelineItems;
-                saveState();
-                renderBoard();
-                closeModal('confirmModal');
-                showToast('항목이 삭제되었습니다.');
-            };
-            openModal('confirmModal');
-        }
-
         /* =====================================================================
-           6. 이미지 업로드 & 리사이즈 처리 (localStorage 용량 최적화)
+           6. 이미지 업로드 & 리사이즈 처리
            ===================================================================== */
         function switchImageTab(mode) {
             const uploadBox = document.getElementById('imgUploadBox');
@@ -1220,7 +1106,6 @@
             processImageFile(file);
         }
 
-        // 드래그 앤 드롭 이미지 업로드 지원
         const dropZone = document.getElementById('imgUploadBox');
         dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -1242,7 +1127,6 @@
             reader.onload = (event) => {
                 const img = new Image();
                 img.onload = () => {
-                    // 웹 메모리에서 바로 사용할 수 있도록 적정 크기로 리사이즈합니다.
                     const maxW = 720;
                     let w = img.width;
                     let h = img.height;
@@ -1335,7 +1219,7 @@
                         </div>
                         <p class="text-slate-600 leading-relaxed">${escapeHTML(c.text)}</p>
                     </div>
-                    <button onclick="deleteComment(${idx})" class="text-slate-300 hover:text-rose-500 p-1" title="댓글 삭제">
+                    <button type="button" onclick="deleteComment(${idx})" class="text-slate-300 hover:text-rose-500 p-1" title="댓글 삭제">
                         <i data-lucide="x" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -1392,24 +1276,13 @@
             const body = document.getElementById('appBody');
             const header = document.getElementById('topHeader');
             const hint = document.getElementById('bottomHint');
-            const watermarks = document.getElementById('bgWatermarks');
 
             body.classList.remove('theme-purple', 'theme-slate', 'theme-sunset', 'theme-light');
             body.classList.add('theme-' + themeName);
 
-            if (themeName === 'light') {
-                document.documentElement.style.setProperty('--track-color', 'rgba(71, 85, 105, 0.55)');
-                header.className = 'relative z-20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 bg-white/80 backdrop-blur-md border-b border-slate-200 text-slate-800';
-                hint.className = 'relative z-20 px-4 py-2 flex items-center justify-between text-[11px] text-slate-600 bg-white/60 backdrop-blur-sm border-t border-slate-200';
-                watermarks.classList.add('opacity-5');
-                watermarks.classList.remove('opacity-20');
-            } else {
-                document.documentElement.style.setProperty('--track-color', 'rgba(255, 255, 255, 0.78)');
-                header.className = 'relative z-20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 bg-black/25 backdrop-blur-md border-b border-white/10 text-white';
-                hint.className = 'relative z-20 px-4 py-2 flex items-center justify-between text-[11px] text-white/65 bg-black/20 backdrop-blur-sm border-t border-white/5';
-                watermarks.classList.remove('opacity-5');
-                watermarks.classList.add('opacity-20');
-            }
+            document.documentElement.style.setProperty('--track-color', 'rgba(100, 116, 139, 0.55)');
+            header.className = 'relative z-20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 bg-white/75 backdrop-blur-md border-b border-slate-200/80 text-slate-800';
+            hint.className = 'relative z-20 px-4 py-2 flex items-center justify-between text-[11px] text-slate-600 bg-white/60 backdrop-blur-sm border-t border-slate-200/70';
         }
 
         function openBoardEditModal() {
@@ -1420,7 +1293,7 @@
 
         function saveBoardInfo(e) {
             e.preventDefault();
-            boardState.title = document.getElementById('boardTitleInput').value.trim() || '타임라인 보드';
+            boardState.title = document.getElementById('boardTitleInput').value.trim() || '나의 타임라인 보드';
             boardState.description = document.getElementById('boardDescInput').value.trim();
             saveState();
             renderBoard();
@@ -1554,7 +1427,6 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // 초기 렌더링 실행
         window.addEventListener('DOMContentLoaded', () => {
             renderBoard();
         });
