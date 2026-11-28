@@ -195,50 +195,38 @@
     <main id="timelineViewport" class="relative z-10 flex-1 w-full overflow-x-auto overflow-y-hidden timeline-scroll cursor-grab active:cursor-grabbing flex items-end pb-12 sm:pb-16">
         <!-- 타임라인 트랙 컨테이너 (동적 렌더링) -->
         <div id="timelineTrack" class="relative flex items-end min-w-max px-8 sm:px-14 pt-6 pb-8">
-            <!-- JS로 아이템들이 렌더링됩니다 -->
+            <!-- JS로 구간 컬럼과 게시물들이 렌더링됩니다 -->
         </div>
     </main>
 
     <!-- 하단 안내 툴팁 바 -->
     <div id="bottomHint" class="relative z-20 px-4 py-2 flex items-center justify-between text-[11px] text-slate-600 bg-white/60 backdrop-blur-sm border-t border-slate-200/70">
         <div class="flex items-center gap-4">
-            <span class="flex items-center gap-1"><i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> 타임라인의 <b>+</b> 버튼을 눌러 카드나 새 구간을 추가하세요.</span>
-            <span class="hidden md:flex items-center gap-1"><i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i> 카드를 드래그하여 순서를 바꿀 수 있습니다.</span>
+            <span class="flex items-center gap-1"><i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> 구간(연대) 라벨을 클릭해 아래에 게시물을 추가하고, <b>+</b> 버튼으로 새 구간을 만드세요.</span>
+            <span class="hidden md:flex items-center gap-1"><i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i> 구간이나 카드를 드래그하여 순서를 바꿀 수 있습니다.</span>
         </div>
         <div id="itemCounter" class="font-medium">총 0개의 기록 · 4개의 구간</div>
     </div>
 
     <!-- ==================== 모달 영역 ==================== -->
 
-    <!-- 1. '+' 클릭 시 추가 유형 선택 모달 -->
+    <!-- 1. '+' 클릭 시 새 구간 라벨 추가 모달 -->
     <div id="addChoiceModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'addChoiceModal')">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl modal-animate">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-slate-800">타임라인에 무엇을 추가할까요?</h3>
+                <h3 class="text-lg font-bold text-slate-800">새 구간(연대) 라벨 추가</h3>
                 <button type="button" onclick="closeModal('addChoiceModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="grid grid-cols-1 gap-3">
-                <button type="button" onclick="openPostEditorModal(null, pendingInsertIndex)" class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-100 hover:border-indigo-500 hover:bg-indigo-50/50 transition text-left">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition shrink-0">
-                        <i data-lucide="image-plus" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <div class="font-bold text-slate-800 text-sm">게시물 카드 추가</div>
-                        <div class="text-xs text-slate-500 mt-0.5">사진, 제목, 설명이 담긴 타임라인 카드를 생성합니다.</div>
-                    </div>
-                </button>
-                <button type="button" onclick="openSectionEditorModal(null, pendingInsertIndex)" class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-slate-100 hover:border-slate-600 hover:bg-slate-50 transition text-left">
-                    <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-700 group-hover:bg-slate-700 group-hover:text-white flex items-center justify-center transition shrink-0">
-                        <i data-lucide="bookmark" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <div class="font-bold text-slate-800 text-sm">구간(연대) 라벨 추가</div>
-                        <div class="text-xs text-slate-500 mt-0.5">원하는 시대나 주제의 구분 라벨을 추가합니다.</div>
-                    </div>
-                </button>
-            </div>
+            <p class="text-xs text-slate-500 mb-4">타임라인에 새 구간 라벨을 추가한 뒤, 해당 라벨을 클릭하면 아래에 게시물을 기록할 수 있습니다.</p>
+            <form onsubmit="saveQuickSectionFromModal(event)" class="space-y-4">
+                <input id="quickSectionInput" type="text" required placeholder="예: 1970년대, 2030년대, 기획 단계" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-indigo-500 outline-none text-sm font-bold">
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('addChoiceModal')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">취소</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">구간 추가</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -532,6 +520,7 @@
         let timelineItems = boardState.items;
 
         let pendingInsertIndex = 0;
+        let pendingSectionId = null;
         let editingItemId = null;
         let selectedImageBase64 = '';
         let selectedCardColor = '#ffffff';
@@ -543,9 +532,41 @@
         }
 
         /* =====================================================================
-           3. 타임라인 렌더링
+           3. 타임라인 렌더링 (구간 라벨 클릭 시 해당 라벨 아래에 카드 배치)
            ===================================================================== */
+        function ensureSectionStructure() {
+            // 기존 flat items 배열에 카드가 섞여 있거나 구간이 없는 경우 구간(section) 기준으로 정규화
+            const sections = timelineItems.filter(i => i.type === 'section');
+            if (sections.length === 0) {
+                const defaultSec = { id: 'sec-default-1', type: 'section', label: '전체 타임라인', cards: [] };
+                const looseCards = timelineItems.filter(i => i.type !== 'section').map(c => ({ ...c, type: 'card' }));
+                defaultSec.cards = looseCards;
+                timelineItems = [defaultSec];
+                return;
+            }
+
+            // 구간 객체에 cards 배열이 없는 구버전 데이터 호환 및 고아 카드 병합
+            let lastSection = sections[0];
+            const normalized = [];
+            for (const item of timelineItems) {
+                if (item.type === 'section') {
+                    lastSection = {
+                        id: item.id || ('sec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                        type: 'section',
+                        label: item.label || '새 구간',
+                        cards: Array.isArray(item.cards) ? [...item.cards] : []
+                    };
+                    normalized.push(lastSection);
+                } else {
+                    lastSection.cards.push({ ...item, type: 'card' });
+                }
+            }
+            timelineItems = normalized;
+        }
+
         function renderBoard() {
+            ensureSectionStructure();
+
             document.getElementById('boardTitle').textContent = boardState.title || '나의 타임라인 보드';
             document.getElementById('boardDesc').textContent = boardState.description || '';
             document.getElementById('headerAuthorName').textContent = boardState.currentUser || '작성자';
@@ -559,29 +580,23 @@
             track.innerHTML = '';
 
             let cardCount = 0;
-            let sectionCount = 0;
+            const sectionCount = timelineItems.length;
 
-            // 맨 앞 트랙 (게시물 카드 앞에는 '+' 버튼을 두지 않음)
-            track.appendChild(createTrackConnector(0, true, false));
+            // 맨 앞 새 구간 추가 '+' 버튼
+            track.appendChild(createTrackConnector(0, true));
 
-            timelineItems.forEach((item, index) => {
-                const nextItem = timelineItems[index + 1];
-                if (item.type === 'section') {
-                    sectionCount++;
-                    track.appendChild(createSectionElement(item, index));
-                    const showPlusAfter = !(nextItem && nextItem.type === 'card');
-                    track.appendChild(createTrackConnector(index + 1, false, showPlusAfter));
-                } else {
-                    cardCount++;
-                    track.appendChild(createCardElement(item, index));
-                    // 작성한 게시물 카드 다음에는 '+' 버튼을 하나만 배치
-                    track.appendChild(createTrackConnector(index + 1, false, true));
-                }
+            timelineItems.forEach((section, secIndex) => {
+                const cards = Array.isArray(section.cards) ? section.cards : [];
+                cardCount += cards.length;
+
+                track.appendChild(createSectionColumnElement(section, secIndex));
+                // 구간과 구간 사이에 새 구간 라벨을 추가하는 '+' 버튼 배치
+                track.appendChild(createTrackConnector(secIndex + 1, false));
             });
 
             // 끝부분 연장 점선 트랙
             const endLine = document.createElement('div');
-            endLine.className = 'w-20 sm:w-28 h-10 flex items-center shrink-0';
+            endLine.className = 'w-16 sm:w-24 h-10 flex items-center shrink-0';
             endLine.innerHTML = '<div class="w-full h-[2px] dashed-track"></div>';
             track.appendChild(endLine);
 
@@ -589,99 +604,118 @@
             lucide.createIcons();
         }
 
-        function createTrackConnector(insertIndex, isStart, showPlus = true) {
+        function createTrackConnector(insertSectionIndex, isStart) {
             const wrapper = document.createElement('div');
-            wrapper.className = 'relative flex items-center shrink-0 h-10 ' + (isStart ? 'w-16 sm:w-20' : 'w-24 sm:w-32');
+            wrapper.className = 'relative flex items-center shrink-0 h-10 ' + (isStart ? 'w-14 sm:w-20' : 'w-20 sm:w-28');
 
-            if (showPlus) {
-                const leftLine = document.createElement('div');
-                leftLine.className = 'flex-1 h-[2px] dashed-track';
+            const leftLine = document.createElement('div');
+            leftLine.className = 'flex-1 h-[2px] dashed-track';
 
-                const plusBtn = document.createElement('button');
-                plusBtn.type = 'button';
-                plusBtn.title = '여기에 게시물 또는 구간 추가';
-                plusBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    openAddChoiceModal(insertIndex);
-                };
-                plusBtn.className = 'mx-1 w-6 h-6 rounded-full bg-white/85 hover:bg-indigo-500 text-slate-700 hover:text-white border border-slate-300/80 hover:border-indigo-500 flex items-center justify-center shadow-xs transition transform hover:scale-110 z-10 cursor-pointer shrink-0';
-                plusBtn.innerHTML = '<i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>';
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.title = '새 구간(연대) 라벨 추가';
+            plusBtn.onclick = (e) => {
+                e.stopPropagation();
+                openAddChoiceModal(insertSectionIndex);
+            };
+            plusBtn.className = 'mx-1 w-6 h-6 rounded-full bg-white/85 hover:bg-indigo-500 text-slate-700 hover:text-white border border-slate-300/80 hover:border-indigo-500 flex items-center justify-center shadow-xs transition transform hover:scale-110 z-10 cursor-pointer shrink-0';
+            plusBtn.innerHTML = '<i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>';
 
-                const rightLine = document.createElement('div');
-                rightLine.className = 'flex-1 h-[2px] dashed-track';
+            const rightLine = document.createElement('div');
+            rightLine.className = 'flex-1 h-[2px] dashed-track';
 
-                wrapper.appendChild(leftLine);
-                wrapper.appendChild(plusBtn);
-                wrapper.appendChild(rightLine);
-            } else {
-                const line = document.createElement('div');
-                line.className = 'w-full h-[2px] dashed-track';
-                wrapper.appendChild(line);
-            }
+            wrapper.appendChild(leftLine);
+            wrapper.appendChild(plusBtn);
+            wrapper.appendChild(rightLine);
 
             return wrapper;
         }
 
-        function createSectionElement(item, index) {
-            const container = document.createElement('div');
-            container.className = 'relative flex items-center shrink-0 h-10 group';
-            container.draggable = true;
-            container.dataset.index = index;
-            bindDragEvents(container, index);
+        function createSectionColumnElement(section, secIndex) {
+            const cards = Array.isArray(section.cards) ? section.cards : [];
+
+            // 구간 라벨과 그 아래에 쌓이는 게시물 카드를 세로 컬럼으로 묶음
+            const col = document.createElement('div');
+            col.className = 'relative flex flex-col items-center shrink-0';
+            col.draggable = true;
+            col.dataset.index = secIndex;
+            bindDragEvents(col, secIndex);
+
+            // 구간 아래에 배치되는 게시물 카드 스택 영역
+            if (cards.length > 0) {
+                const cardsStack = document.createElement('div');
+                cardsStack.className = 'mb-3 flex flex-col items-center gap-4 max-h-[58vh] overflow-y-auto pr-1 pb-2';
+
+                cards.forEach((cardItem, cardIndex) => {
+                    cardsStack.appendChild(createCardElement(cardItem, section.id, cardIndex));
+                });
+
+                col.appendChild(cardsStack);
+            }
+
+            // 타임라인 선 위의 클릭 가능한 구간(연대) 라벨
+            const pillRow = document.createElement('div');
+            pillRow.className = 'relative flex items-center justify-center h-10';
 
             const pill = document.createElement('div');
-            pill.className = 'section-pill relative flex items-center gap-1.5 px-4 py-1.5 bg-slate-500/80 hover:bg-slate-600 text-white text-xs font-bold tracking-tight shadow-md backdrop-blur-xs select-none';
+            pill.title = `'${section.label}' 구간 클릭 시 아래에 게시물 추가`;
+            pill.onclick = (e) => {
+                e.stopPropagation();
+                openPostEditorModal(null, section.id);
+            };
+            pill.className = 'section-pill relative flex items-center gap-1.5 px-4 py-1.5 bg-slate-600/90 hover:bg-indigo-600 text-white text-xs font-bold tracking-tight shadow-md backdrop-blur-xs select-none cursor-pointer transition';
+
+            const plusIcon = document.createElement('i');
+            plusIcon.setAttribute('data-lucide', 'plus');
+            plusIcon.className = 'w-3 h-3 opacity-85';
 
             const labelSpan = document.createElement('span');
-            labelSpan.textContent = item.label;
-            labelSpan.ondblclick = (e) => {
-                e.stopPropagation();
-                openSectionEditorModal(item.id, index);
-            };
+            labelSpan.textContent = section.label;
 
             const menuBtn = document.createElement('button');
             menuBtn.type = 'button';
             menuBtn.className = 'p-0.5 rounded hover:bg-white/20 transition cursor-pointer';
             menuBtn.title = '구간 옵션';
-            menuBtn.onclick = (e) => toggleItemMenu(e, item.id);
+            menuBtn.onclick = (e) => {
+                e.stopPropagation();
+                toggleItemMenu(e, section.id);
+            };
             menuBtn.innerHTML = '<i data-lucide="more-vertical" class="w-3 h-3"></i>';
 
             const dropdown = document.createElement('div');
-            dropdown.id = 'menu-' + item.id;
-            dropdown.className = 'item-dropdown hidden absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-32 rounded-xl bg-white text-slate-800 shadow-xl border border-slate-100 py-1 z-40 text-xs font-medium';
+            dropdown.id = 'menu-' + section.id;
+            dropdown.className = 'item-dropdown hidden absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-36 rounded-xl bg-white text-slate-800 shadow-xl border border-slate-100 py-1 z-40 text-xs font-medium';
             dropdown.innerHTML = `
-                <button type="button" onclick="openSectionEditorModal('${item.id}', ${index})" class="w-full px-3 py-1.5 text-left hover:bg-slate-100 flex items-center gap-1.5">
+                <button type="button" onclick="openPostEditorModal(null, '${section.id}')" class="w-full px-3 py-1.5 text-left hover:bg-indigo-50 text-indigo-700 flex items-center gap-1.5">
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> 아래에 게시물 추가
+                </button>
+                <button type="button" onclick="openSectionEditorModal('${section.id}', ${secIndex})" class="w-full px-3 py-1.5 text-left hover:bg-slate-100 flex items-center gap-1.5">
                     <i data-lucide="pencil" class="w-3.5 h-3.5 text-indigo-600"></i> 구간 수정
                 </button>
-                <button type="button" onclick="deleteItemNow('${item.id}')" class="w-full px-3 py-1.5 text-left hover:bg-rose-50 text-rose-600 flex items-center gap-1.5">
+                <button type="button" onclick="deleteItemNow('${section.id}')" class="w-full px-3 py-1.5 text-left hover:bg-rose-50 text-rose-600 flex items-center gap-1.5">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 구간 삭제
                 </button>
             `;
 
+            pill.appendChild(plusIcon);
             pill.appendChild(labelSpan);
             pill.appendChild(menuBtn);
-            container.appendChild(pill);
-            container.appendChild(dropdown);
+            pillRow.appendChild(pill);
+            pillRow.appendChild(dropdown);
+            col.appendChild(pillRow);
 
-            return container;
+            return col;
         }
 
-        function createCardElement(item, index) {
+        function createCardElement(item, sectionId, cardIndex) {
             const wrapper = document.createElement('div');
-            wrapper.className = 'relative flex flex-col items-center shrink-0';
-            wrapper.draggable = true;
-            wrapper.dataset.index = index;
-            bindDragEvents(wrapper, index);
+            wrapper.className = 'relative flex flex-col items-center shrink-0 w-full';
 
             const cardBg = item.cardColor || '#ffffff';
             const card = document.createElement('article');
-            card.className = 'post-card relative w-60 sm:w-64 rounded-2xl shadow-xl border border-slate-200/80 p-3.5 flex flex-col gap-2.5';
+            card.className = 'post-card relative w-60 sm:w-64 rounded-2xl shadow-lg border border-slate-200/80 p-3.5 flex flex-col gap-2.5';
             card.style.backgroundColor = cardBg;
             card.style.setProperty('--card-bg', cardBg);
-
-            const pointer = document.createElement('div');
-            pointer.className = 'card-pointer';
-            card.appendChild(pointer);
 
             const header = document.createElement('div');
             header.className = 'flex items-center justify-between gap-2';
@@ -714,7 +748,7 @@
             editBtn.innerHTML = '<i data-lucide="pencil" class="w-3.5 h-3.5"></i>';
             editBtn.onclick = (e) => {
                 e.stopPropagation();
-                openPostEditorModal(item.id, index);
+                openPostEditorModal(item.id, sectionId);
             };
 
             const deleteBtn = document.createElement('button');
@@ -742,7 +776,7 @@
             dropdown.id = 'menu-' + item.id;
             dropdown.className = 'item-dropdown hidden absolute right-0 top-full mt-1 w-36 rounded-2xl bg-white text-slate-800 shadow-2xl border border-slate-100 py-1 z-40 text-xs font-medium';
             dropdown.innerHTML = `
-                <button type="button" onclick="openPostEditorModal('${item.id}', ${index})" class="w-full px-3.5 py-2 text-left hover:bg-slate-100 flex items-center gap-2">
+                <button type="button" onclick="openPostEditorModal('${item.id}', '${sectionId}')" class="w-full px-3.5 py-2 text-left hover:bg-slate-100 flex items-center gap-2">
                     <i data-lucide="pencil" class="w-3.5 h-3.5 text-indigo-600"></i> 카드 수정
                 </button>
                 <button type="button" onclick="duplicateCard('${item.id}')" class="w-full px-3.5 py-2 text-left hover:bg-slate-100 flex items-center gap-2">
@@ -824,26 +858,47 @@
 
             wrapper.appendChild(card);
 
-            const connector = document.createElement('div');
-            connector.className = 'flex flex-col items-center';
-            connector.innerHTML = `
-                <div class="w-[2px] h-5 bg-slate-400/70"></div>
-                <div class="w-3.5 h-3.5 rounded-full border-2 border-indigo-500 bg-white shadow-xs"></div>
-            `;
-            wrapper.appendChild(connector);
+            // 카드와 다음 카드(또는 구간 라벨)를 잇는 연결선
+            const linkLine = document.createElement('div');
+            linkLine.className = 'w-[2px] h-3 bg-slate-400/70';
+            wrapper.appendChild(linkLine);
 
             return wrapper;
         }
 
+        function findCardById(cardId) {
+            for (const sec of timelineItems) {
+                if (!Array.isArray(sec.cards)) continue;
+                const found = sec.cards.find(c => c.id === cardId);
+                if (found) return { section: sec, card: found };
+            }
+            return null;
+        }
+
         function deleteItemNow(id) {
             closeAllDropdowns();
-            const target = timelineItems.find(i => i.id === id);
-            if (!target) return;
-            const label = target.type === 'section' ? target.label : (target.title || '게시물');
-            timelineItems = timelineItems.filter(i => i.id !== id);
-            boardState.items = timelineItems;
-            renderBoard();
-            showToast(`'${label}' 항목이 삭제되었습니다.`);
+            const secIdx = timelineItems.findIndex(i => i.id === id);
+            if (secIdx !== -1) {
+                const secLabel = timelineItems[secIdx].label || '구간';
+                timelineItems.splice(secIdx, 1);
+                boardState.items = timelineItems;
+                renderBoard();
+                showToast(`'${secLabel}' 구간이 삭제되었습니다.`);
+                return;
+            }
+
+            for (const sec of timelineItems) {
+                if (!Array.isArray(sec.cards)) continue;
+                const cardTarget = sec.cards.find(c => c.id === id);
+                if (cardTarget) {
+                    const cardTitle = cardTarget.title || '게시물';
+                    sec.cards = sec.cards.filter(c => c.id !== id);
+                    boardState.items = timelineItems;
+                    renderBoard();
+                    showToast(`'${cardTitle}' 항목이 삭제되었습니다.`);
+                    return;
+                }
+            }
         }
 
         /* =====================================================================
@@ -925,18 +980,39 @@
         }, { passive: true });
 
         /* =====================================================================
-           5. 카드 및 구간 라벨 추가 / 수정 / 삭제 모달 제어
+           5. 구간 라벨 및 게시물 카드 추가 / 수정 / 삭제 모달 제어
            ===================================================================== */
-        function openAddChoiceModal(insertIndex) {
-            pendingInsertIndex = insertIndex;
+        function openAddChoiceModal(insertSectionIndex) {
+            pendingInsertIndex = insertSectionIndex ?? timelineItems.length;
+            const input = document.getElementById('quickSectionInput');
+            if (input) input.value = '';
             openModal('addChoiceModal');
+            setTimeout(() => input && input.focus(), 50);
         }
 
-        function openPostEditorModal(itemId, insertIndex) {
+        function saveQuickSectionFromModal(e) {
+            e.preventDefault();
+            const input = document.getElementById('quickSectionInput');
+            const label = input ? input.value.trim() : '';
+            if (!label) return;
+
+            timelineItems.splice(pendingInsertIndex, 0, {
+                id: 'sec-' + Date.now(),
+                type: 'section',
+                label,
+                cards: []
+            });
+            saveState();
+            renderBoard();
+            closeModal('addChoiceModal');
+            showToast(`'${label}' 구간 라벨이 추가되었습니다.`);
+        }
+
+        function openPostEditorModal(itemId, targetSectionId) {
             closeAllDropdowns();
             closeModal('addChoiceModal');
             editingItemId = itemId;
-            pendingInsertIndex = insertIndex ?? timelineItems.length;
+            pendingSectionId = targetSectionId || (timelineItems[0] && timelineItems[0].id) || null;
 
             const titleEl = document.getElementById('postModalTitle');
             const titleInput = document.getElementById('postTitleInput');
@@ -947,8 +1023,9 @@
             switchImageTab('upload');
 
             if (itemId) {
-                const item = timelineItems.find(i => i.id === itemId);
-                if (!item) return;
+                const found = findCardById(itemId);
+                if (!found) return;
+                const item = found.card;
                 titleEl.textContent = '타임라인 카드 수정';
                 titleInput.value = item.title || '';
                 descInput.value = item.description || '';
@@ -964,7 +1041,8 @@
                     }
                 }
             } else {
-                titleEl.textContent = '새 타임라인 카드 작성';
+                const targetSec = timelineItems.find(s => s.id === pendingSectionId);
+                titleEl.textContent = targetSec ? `'${targetSec.label}' 아래 게시물 추가` : '새 타임라인 카드 작성';
                 titleInput.value = '';
                 descInput.value = '';
                 authorInput.value = boardState.currentUser;
@@ -985,21 +1063,29 @@
             const avatarColors = ['#4ade80', '#38bdf8', '#facc15', '#f472b6', '#a78bfa', '#fb923c'];
 
             if (editingItemId) {
-                const item = timelineItems.find(i => i.id === editingItemId);
-                if (item) {
-                    item.title = title;
-                    item.description = description;
-                    item.author = author;
-                    item.image = selectedImageBase64;
-                    item.cardColor = selectedCardColor;
+                const found = findCardById(editingItemId);
+                if (found) {
+                    found.card.title = title;
+                    found.card.description = description;
+                    found.card.author = author;
+                    found.card.image = selectedImageBase64;
+                    found.card.cardColor = selectedCardColor;
                 }
                 showToast('카드가 수정되었습니다.');
             } else {
+                ensureSectionStructure();
+                let targetSec = timelineItems.find(s => s.id === pendingSectionId) || timelineItems[0];
+                if (!targetSec) {
+                    targetSec = { id: 'sec-' + Date.now(), type: 'section', label: '새 구간', cards: [] };
+                    timelineItems.push(targetSec);
+                }
+                if (!Array.isArray(targetSec.cards)) targetSec.cards = [];
+
                 const newCard = {
                     id: 'card-' + Date.now(),
                     type: 'card',
                     author,
-                    avatarColor: avatarColors[timelineItems.length % avatarColors.length],
+                    avatarColor: avatarColors[targetSec.cards.length % avatarColors.length],
                     timestamp: '방금 전',
                     title,
                     image: selectedImageBase64,
@@ -1009,8 +1095,8 @@
                     liked: false,
                     comments: []
                 };
-                timelineItems.splice(pendingInsertIndex, 0, newCard);
-                showToast('새 타임라인 카드가 추가되었습니다.');
+                targetSec.cards.push(newCard);
+                showToast(`'${targetSec.label}' 구간 아래에 게시물이 추가되었습니다.`);
             }
 
             saveState();
@@ -1020,16 +1106,21 @@
 
         function duplicateCard(id) {
             closeAllDropdowns();
-            const idx = timelineItems.findIndex(i => i.id === id);
-            if (idx === -1) return;
-            const copy = JSON.parse(JSON.stringify(timelineItems[idx]));
-            copy.id = 'card-' + Date.now();
-            copy.title = copy.title + ' (복사본)';
-            copy.timestamp = '방금 전';
-            timelineItems.splice(idx + 1, 0, copy);
-            saveState();
-            renderBoard();
-            showToast('카드가 복제되었습니다.');
+            for (const sec of timelineItems) {
+                if (!Array.isArray(sec.cards)) continue;
+                const idx = sec.cards.findIndex(c => c.id === id);
+                if (idx !== -1) {
+                    const copy = JSON.parse(JSON.stringify(sec.cards[idx]));
+                    copy.id = 'card-' + Date.now();
+                    copy.title = copy.title + ' (복사본)';
+                    copy.timestamp = '방금 전';
+                    sec.cards.splice(idx + 1, 0, copy);
+                    saveState();
+                    renderBoard();
+                    showToast('카드가 복제되었습니다.');
+                    return;
+                }
+            }
         }
 
         function openSectionEditorModal(itemId, insertIndex) {
@@ -1068,7 +1159,8 @@
                 timelineItems.splice(pendingInsertIndex, 0, {
                     id: 'sec-' + Date.now(),
                     type: 'section',
-                    label
+                    label,
+                    cards: []
                 });
                 showToast(`'${label}' 구간 라벨이 추가되었습니다.`);
             }
@@ -1186,8 +1278,9 @@
            7. 좋아요, 댓글, 라이트박스, 테마 & 내보내기 기능
            ===================================================================== */
         function toggleLike(id) {
-            const item = timelineItems.find(i => i.id === id);
-            if (!item) return;
+            const found = findCardById(id);
+            if (!found) return;
+            const item = found.card;
             item.liked = !item.liked;
             item.likes = (item.likes || 0) + (item.liked ? 1 : -1);
             saveState();
@@ -1196,10 +1289,10 @@
 
         function openCommentModal(id) {
             activeCommentCardId = id;
-            const item = timelineItems.find(i => i.id === id);
-            if (!item) return;
-            document.getElementById('commentCardTitle').textContent = item.title;
-            renderComments(item);
+            const found = findCardById(id);
+            if (!found) return;
+            document.getElementById('commentCardTitle').textContent = found.card.title;
+            renderComments(found.card);
             openModal('commentModal');
         }
 
@@ -1233,8 +1326,9 @@
             const text = input.value.trim();
             if (!text || !activeCommentCardId) return;
 
-            const item = timelineItems.find(i => i.id === activeCommentCardId);
-            if (!item) return;
+            const found = findCardById(activeCommentCardId);
+            if (!found) return;
+            const item = found.card;
             if (!item.comments) item.comments = [];
 
             item.comments.push({
@@ -1249,17 +1343,18 @@
         }
 
         function deleteComment(commentIdx) {
-            const item = timelineItems.find(i => i.id === activeCommentCardId);
-            if (!item || !item.comments) return;
-            item.comments.splice(commentIdx, 1);
+            const found = findCardById(activeCommentCardId);
+            if (!found || !found.card.comments) return;
+            found.card.comments.splice(commentIdx, 1);
             saveState();
-            renderComments(item);
+            renderComments(found.card);
             renderBoard();
         }
 
         function openLightbox(id) {
-            const item = timelineItems.find(i => i.id === id);
-            if (!item || !item.image) return;
+            const found = findCardById(id);
+            if (!found || !found.card.image) return;
+            const item = found.card;
             document.getElementById('lightboxImg').src = item.image;
             document.getElementById('lightboxTitle').textContent = item.title;
             document.getElementById('lightboxDesc').textContent = item.description || '';
